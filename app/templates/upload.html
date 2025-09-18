@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Upload Statement (CSV or PDF)</h2>
+<form method="post" enctype="multipart/form-data" class="mb-4">
+  <div class="mb-3">
+    <label>File</label>
+    <input type="file" name="file" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>PDF Password (if protected)</label>
+    <input name="pdf_password" class="form-control" placeholder="Password for protected PDF">
+  </div>
+  <div class="mb-3">
+    <label>Existing Card</label>
+    <select name="existing_card_id" class="form-select">
+      <option value="">-- New Card --</option>
+      {% for c in cards %}
+        <option value="{{ c._id }}">{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Or New Card Name</label>
+    <input name="card_name" class="form-control" placeholder="e.g. Chase Sapphire">
+  </div>
+  <div class="mb-3">
+    <label>Statement Period (YYYY-MM)</label>
+    <input name="statement_period" class="form-control" placeholder="2025-09">
+  </div>
+  <button class="btn btn-success">Upload</button>
+</form>
+<p>CSV: parsed into transactions. PDF: decrypted & stored raw (parsing coming later).</p>
+{% endblock %}

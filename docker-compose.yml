@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  web:
+    build: .
+    container_name: expense_web
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/expense_tracker
+      - SECRET_KEY=change-me
+      - MAIL_SERVER=mail
+      - MAIL_PORT=1025
+      - MAIL_DEFAULT_SENDER=no-reply@example.com
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+      - mail
+  mongo:
+    image: mongo:7
+    container_name: expense_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+  mail:
+    image: maildev/maildev:2.1.0
+    container_name: expense_maildev
+    ports:
+      - "1080:1080" # web ui
+      - "1025:1025" # smtp
+volumes:
+  mongo_data:

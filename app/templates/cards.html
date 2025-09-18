@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cards</h2>
+<form method="post" class="mb-4">
+  <div class="row g-2">
+    <div class="col"><input name="name" class="form-control" placeholder="Card Name" required></div>
+    <div class="col"><input name="last4" class="form-control" placeholder="Last4"></div>
+    <div class="col"><input name="issuer" class="form-control" placeholder="Issuer"></div>
+    <div class="col-auto"><button class="btn btn-primary">Add</button></div>
+  </div>
+</form>
+<table class="table table-sm">
+  <thead><tr><th>Name</th><th>Last4</th><th>Issuer</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for c in cards %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.last4 }}</td>
+      <td>{{ c.issuer }}</td>
+      <td>{{ c.created_at.strftime('%Y-%m-%d') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
